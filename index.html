@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sítio Vai e Volta · Gestão rural</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2A1B14">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--paper:#F4EEE2;--card:#FFFBF3;--ink:#2A1B14;--muted:#6F5B4E;--line:#E0D3BC;--cherry:#B0302B;--leaf:#3F6B3A;--jute:#B9925A;--accent:#5A3A27;--accent-ink:#FFF8EC;--good:#3F6B3A;--h1:#7A9A57;--h2:#58823F;--h3:#3A5E33;--rows:#B7D08E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#19110D;--card:#241812;--ink:#F0E6D6;--muted:#B3A08E;--line:#3A2A20;--cherry:#E2605A;--leaf:#8DBB78;--jute:#C9A06A;--accent:#D9B27C;--accent-ink:#1B110C;--good:#8DBB78;--h1:#4E6B38;--h2:#3B5B2C;--h3:#2A4423;--rows:#6E8F4E;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;line-height:1.15}
+header{background:#2A1B14;color:#F4EEE2;position:relative;overflow:hidden;min-height:170px}
+header .t{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:22px 16px 78px}
+header h1{font-size:1.9rem;font-weight:700}
+header p{margin:6px 0 0;color:#D9C7AE;max-width:62%}
+header svg{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:1}
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;padding:14px 16px;min-height:48px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-current="page"]{color:var(--cherry);border-bottom-color:var(--cherry)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h2{font-size:1.35rem;margin:20px 0 8px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.sum div,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum b{display:block;font:700 1.35rem Georgia,serif}
+.sum span,.muted{color:var(--muted);font-size:.88rem}
+.card{margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.money{font-weight:700;white-space:nowrap}
+.big{font:700 1.8rem Georgia,serif;color:var(--cherry)}
+details.add{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:16px 0 8px}
+details.add>summary{cursor:pointer;padding:14px;font-weight:700;color:var(--accent);list-style:none}
+details.add>summary::-webkit-details-marker{display:none}
+details.add[open]>summary{border-bottom:1px solid var(--line)}
+form{padding:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.full{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-height:44px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.sm{min-height:36px;padding:0 10px;font-size:.9rem}
+button.danger{color:var(--cherry)}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf)}
+.empty,.hint{text-align:center;color:var(--muted);padding:26px 10px}
+.hint{background:var(--card);border:1px dashed var(--jute);border-radius:12px;margin:12px 0}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:700}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.82rem;color:var(--muted)}
+.filter{margin:12px 0}
+.tot{display:flex;justify-content:space-between;margin:8px 2px;color:var(--muted)}
+.tot b{color:var(--ink)}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;z-index:9;display:none;max-width:90%}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 720 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <path d="M0 92Q120 52 260 82T520 72T720 62V150H0Z" fill="var(--h1)"/>
+    <path d="M0 112Q150 78 300 102T600 97T720 92V150H0Z" fill="var(--h2)"/>
+    <path d="M0 130Q180 104 360 122T720 114V150H0Z" fill="var(--h3)"/>
+    <g stroke="var(--rows)" stroke-width="1.4" fill="none" opacity=".55">
+      <path d="M0 100Q150 68 300 92T600 86T720 80"/><path d="M0 108Q150 76 300 100T600 94T720 88"/>
+      <path d="M0 120Q180 94 360 112T720 104"/><path d="M0 127Q180 101 360 119T720 111"/>
+    </g>
+    <g transform="translate(560 6)">
+      <path d="M0 52Q50 24 150 30" stroke="#8A5A33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <g fill="#4F7A3D"><ellipse cx="38" cy="30" rx="22" ry="8" transform="rotate(-28 38 30)"/><ellipse cx="82" cy="20" rx="22" ry="8" transform="rotate(-12 82 20)"/><ellipse cx="118" cy="22" rx="20" ry="7" transform="rotate(14 118 22)"/><ellipse cx="62" cy="52" rx="20" ry="7" transform="rotate(30 62 52)"/></g>
+      <g fill="#C23B33"><circle cx="48" cy="52" r="8"/><circle cx="64" cy="64" r="8"/><circle cx="100" cy="46" r="8"/><circle cx="114" cy="56" r="7"/></g>
+      <g fill="#fff" opacity=".35"><circle cx="45" cy="49" r="2"/><circle cx="61" cy="61" r="2"/><circle cx="97" cy="43" r="2"/></g>
+    </g>
+  </svg>
+  <div class="t"><h1>Sítio Vai e Volta</h1><p>Gestão rural: café, cedro e abacate</p></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Seções"></nav>
+<div class="wrap"><main id="main"></main>
+<footer>Seus dados ficam salvos neste aparelho. Faça backup na aba Resumo.</footer></div>
+<div id="msg" role="status"></div>
+<script>
+const KEY='sitio-vai-e-volta-v1';
+let S={talhoes:[],insumos:[],adubacao:[],outros:[],mao:[],oper:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const $=s=>document.querySelector(s);
+function toast(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3500)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador. Exporte um backup.')}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=(n,d=0)=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dbr=s=>s?s.split('-').reverse().join('/'):'';
+const byId=(k,id)=>S[k].find(x=>x.id===id);
+const tn=id=>(byId('talhoes',id)||{nome:'Toda a propriedade'}).nome;
+const inm=id=>(byId('insumos',id)||{nome:'(insumo removido)'}).nome;
+const CULT={'Café':'cafe','Cedro':'cedro','Abacate':'abacate'};
+const pl=t=>(+t.cafe||0)+(+t.cedro||0)+(+t.abacate||0);
+function A(r){const t=byId('talhoes',r.talhao)||{},i=byId('insumos',r.insumo)||{},p=+t[CULT[r.cultura]]||0,kg=(+r.dose||0)*p/1000,pr=+i.preco||0;return{p,kg,pr,custo:kg*pr}}
+function O(r){const i=byId('insumos',r.insumo)||{},pr=+i.preco||0;return{un:i.un||'',pr,custo:(+r.qtd||0)*pr}}
+const M=r=>(+r.qtd||0)*(+r.valor||0);
+const cost={adubacao:r=>A(r).custo,outros:r=>O(r).custo,mao:M,oper:r=>+r.valor||0};
+const used=i=>S.adubacao.filter(r=>r.insumo===i.id).reduce((a,r)=>a+A(r).kg,0)+S.outros.filter(r=>r.insumo===i.id).reduce((a,r)=>a+(+r.qtd||0),0);
+const usedCost=i=>S.adubacao.filter(r=>r.insumo===i.id).reduce((a,r)=>a+A(r).custo,0)+S.outros.filter(r=>r.insumo===i.id).reduce((a,r)=>a+O(r).custo,0);
+const TL={ref:'talhoes',empty:'Toda a propriedade'},IN={ref:'insumos',req:1};
+const ENT={
+talhoes:{add:'Novo talhão',fields:[['nome','Nome do talhão','text',{req:1,ph:'Ex.: Talhão da Grota',full:1}],['cafe','Pés de café','num'],['cedro','Cedros','num'],['abacate','Abacateiros','num'],['obs','Observações','text',{full:1}]],
+  main:r=>r.nome,right:r=>num(pl(r))+' plantas',lines:r=>['Café '+num(r.cafe)+' · Cedro '+num(r.cedro)+' · Abacate '+num(r.abacate),r.obs]},
+insumos:{add:'Novo insumo',fields:[['nome','Nome do insumo','text',{req:1,ph:'Ex.: 20-05-20',full:1}],['tipo','Tipo','sel',{list:['Adubo','Defensivo','Corretivo','Semente/Muda','Outro'],req:1}],['un','Unidade','sel',{list:['kg','L','un','saco'],req:1}],['preco','Preço por unidade (R$)','num',{req:1}]],
+  main:r=>r.nome,right:r=>brl(usedCost(r)),lines:r=>[r.tipo+' · '+brl(r.preco)+' por '+r.un,'Total usado: '+num(used(r),2)+' '+r.un]},
+adubacao:{add:'Registrar adubação',need:['talhoes','insumos'],fields:[['data','Data','date',{req:1}],['talhao','Talhão','sel',{ref:'talhoes',req:1}],['cultura','Cultura','sel',{list:['Café','Cedro','Abacate'],req:1}],['insumo','Adubo','sel',IN],['dose','Dose por planta (g)','num',{req:1}],['obs','Observações','text',{full:1}]],
+  main:r=>r.cultura+' · '+inm(r.insumo),right:r=>brl(A(r).custo),lines:r=>{const a=A(r);return[dbr(r.data)+' · '+tn(r.talhao),num(r.dose,1)+' g × '+num(a.p)+' plantas = '+num(a.kg,2)+' kg',r.obs]}},
+outros:{add:'Registrar uso de insumo',need:['insumos'],fields:[['data','Data','date',{req:1}],['talhao','Talhão','sel',TL],['insumo','Insumo','sel',IN],['qtd','Quantidade total','num',{req:1}],['obs','Observações','text',{full:1}]],
+  main:r=>inm(r.insumo),right:r=>brl(O(r).custo),lines:r=>{const o=O(r);return[dbr(r.data)+' · '+tn(r.talhao),num(r.qtd,2)+' '+o.un+' × '+brl(o.pr),r.obs]}},
+mao:{add:'Novo lançamento de mão de obra',fields:[['data','Data','date',{req:1}],['atividade','Atividade','text',{req:1,ph:'Ex.: Colheita'}],['talhao','Talhão','sel',TL],['quem','Trabalhador','text'],['forma','Forma de pagamento','sel',{list:['Diária','Hora','Empreita','Mensal','Por saco colhido'],req:1}],['qtd','Quantidade','num',{req:1}],['valor','Valor unitário (R$)','num',{req:1}]],
+  main:r=>r.atividade,right:r=>brl(M(r)),lines:r=>[dbr(r.data)+' · '+tn(r.talhao)+(r.quem?' · '+r.quem:''),num(r.qtd,1)+' ('+r.forma+') × '+brl(r.valor)]},
+oper:{add:'Novo custo operacional',fields:[['data','Data','date',{req:1}],['cat','Categoria','sel',{list:['Combustível','Manutenção de máquinas','Energia','Frete','Impostos e taxas','Arrendamento','Seguro','Outros'],req:1}],['valor','Valor (R$)','num',{req:1}],['talhao','Talhão (opcional)','sel',TL],['desc','Descrição','text',{full:1}]],
+  main:r=>r.cat,right:r=>brl(r.valor),lines:r=>[dbr(r.data)+' · '+tn(r.talhao),r.desc]}
+};
+const TABS=[['resumo','Resumo'],['talhoes','Talhões'],['insumos','Insumos'],['adubacao','Adubação'],['outros','Outros insumos'],['mao','Mão de obra'],['oper','Operacional']];
+const NEED={talhoes:'um talhão',insumos:'um insumo'};
+let tab='resumo',editId=null,pend=null,fT='';
+
+function form(k,ed){
+  return '<form data-k="'+k+'"><div class="fg">'+ENT[k].fields.map(([f,l,t,o])=>{o=o||{};let c;
+    if(t==='sel'){const list=o.ref?S[o.ref].map(x=>[x.id,x.nome]):o.list.map(x=>[x,x]);
+      c='<select name="'+f+'"'+(o.req?' required':'')+'>'+(o.empty?'<option value="">'+o.empty+'</option>':'<option value=""'+(ed[f]?'':' selected')+' disabled>Escolha…</option>')+list.map(([v,n])=>'<option value="'+esc(v)+'"'+(ed[f]===v?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
+    else c='<input name="'+f+'" type="'+(t==='num'?'number':t)+'"'+(t==='num'?' step="any" min="0" inputmode="decimal"':'')+(o.req?' required':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+' value="'+esc(ed[f]!=null?ed[f]:(t==='date'?today():''))+'">';
+    return '<label'+(o.full?' class="full"':'')+'>'+l+c+'</label>'}).join('')+'</div><div class="acts"><button class="pri" type="submit">Salvar</button>'+(editId?'<button type="button" data-act="cancel">Cancelar</button>':'')+'</div></form>';
+}
+
+function viewEnt(k){
+  const E=ENT[k],ed=S[k].find(x=>x.id===editId)||{},miss=(E.need||[]).filter(n=>!S[n].length);
+  let h='';
+  if(k==='talhoes'){const c=x=>S.talhoes.reduce((a,t)=>a+(+t[x]||0),0);h+=counters(c('cafe'),c('cedro'),c('abacate'))}
+  h+=miss.length?'<div class="hint">Antes de registrar, cadastre '+miss.map(n=>NEED[n]).join(' e ')+' na aba correspondente.</div>':'<details class="add"'+(editId?' open':'')+'><summary>'+(editId?'Editar registro':'+ '+E.add)+'</summary>'+form(k,ed)+'</details>';
+  const hasT=k!=='talhoes'&&k!=='insumos';
+  if(hasT&&S.talhoes.length)h+='<div class="filter"><select id="ft" aria-label="Filtrar por talhão"><option value="">Todos os talhões</option>'+S.talhoes.map(t=>'<option value="'+esc(t.id)+'"'+(fT===t.id?' selected':'')+'>'+esc(t.nome)+'</option>').join('')+'</select></div>';
+  let l=S[k].filter(x=>!hasT||!fT||x.talhao===fT);
+  if(hasT)l=l.sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  if(!l.length)return h+'<div class="empty">Nada por aqui ainda. Use o botão acima para começar.</div>';
+  if(cost[k])h+='<div class="tot"><span>'+l.length+' registro(s)'+(k==='adubacao'?' · '+num(l.reduce((a,r)=>a+A(r).kg,0),2)+' kg':'')+'</span><span>Total <b>'+brl(l.reduce((a,r)=>a+cost[k](r),0))+'</b></span></div>';
+  return h+l.map(r=>'<div class="card"><div class="row"><h3>'+esc(E.main(r))+'</h3><span class="money">'+esc(E.right(r))+'</span></div>'+
+    E.lines(r).filter(Boolean).map(x=>'<div class="muted">'+esc(x)+'</div>').join('')+
+    '<div class="acts"><button class="sm" data-act="edit" data-id="'+r.id+'">Editar</button><button class="sm danger" data-act="del" data-k="'+k+'" data-id="'+r.id+'">'+(pend===k+r.id?'Confirmar exclusão?':'Excluir')+'</button></div></div>').join('');
+}
+function counters(a,b,c){return '<div class="sum"><div><b>'+num(a)+'</b><span><i class="dot" style="background:var(--cherry)"></i>pés de café</span></div><div><b>'+num(b)+'</b><span><i class="dot" style="background:var(--jute)"></i>cedros</span></div><div><b>'+num(c)+'</b><span><i class="dot" style="background:var(--leaf)"></i>abacateiros</span></div></div>'}
+
+function viewResumo(){
+  const sum=k=>S[k].reduce((a,r)=>a+cost[k](r),0);
+  const cats=[['Adubação',sum('adubacao')],['Outros insumos',sum('outros')],['Mão de obra',sum('mao')],['Custos operacionais',sum('oper')]];
+  const tot=cats.reduce((a,c)=>a+c[1],0),c=x=>S.talhoes.reduce((a,t)=>a+(+t[x]||0),0);
+  let h=counters(c('cafe'),c('cedro'),c('abacate'));
+  h+='<div class="card"><span class="muted">Custo total</span><div class="big">'+brl(tot)+'</div>'+cats.map(([n,v])=>'<div style="margin-top:12px"><div class="row"><span>'+n+'</span><span class="muted">'+brl(v)+(tot?' · '+num(v/tot*100)+'%':'')+'</span></div><div class="bar"><i style="width:'+(tot?v/tot*100:0)+'%"></i></div></div>').join('')+'</div>';
+  h+='<h2>Custo por talhão</h2>';
+  if(!S.talhoes.length)h+='<div class="empty">Cadastre os talhões para ver os custos por talhão e por planta.</div>';
+  else{
+    const by=(k,t)=>S[k].filter(r=>r.talhao===t.id).reduce((a,r)=>a+cost[k](r),0);
+    h+='<div class="scroll"><table><tr><th>Talhão</th><th>Plantas</th><th>Adubação</th><th>Insumos</th><th>Mão de obra</th><th>Operac.</th><th>Total</th><th>R$/planta</th></tr>'+S.talhoes.map(t=>{const a=by('adubacao',t),o=by('outros',t),m=by('mao',t),p=by('oper',t),T=a+o+m+p,n=pl(t);
+      return '<tr><td>'+esc(t.nome)+'</td><td>'+num(n)+'</td><td>'+brl(a)+'</td><td>'+brl(o)+'</td><td>'+brl(m)+'</td><td>'+brl(p)+'</td><td><b>'+brl(T)+'</b></td><td>'+(n?brl(T/n):'-')+'</td></tr>'}).join('')+'</table></div><p class="muted">Lançamentos sem talhão contam no custo total, mas não nesta tabela.</p>';
+  }
+  h+='<h2>Backup dos dados</h2><div class="card"><p class="muted" style="margin-top:0">Exporte um arquivo de backup de vez em quando e guarde em outro lugar. Para trocar de aparelho, importe esse arquivo.</p><div class="acts"><button class="pri" data-act="export">Exportar backup</button><label class="btn" style="display:inline-block"><span style="display:none">Importar</span><input type="file" id="imp" accept=".json,application/json" aria-label="Importar backup (substitui os dados atuais)"></label></div></div>';
+  return h;
+}
+
+function render(){
+  $('#tabs').innerHTML=TABS.map(([k,n])=>'<button data-tab="'+k+'"'+(k===tab?' aria-current="page"':'')+'>'+n+'</button>').join('');
+  $('#main').innerHTML=tab==='resumo'?viewResumo():viewEnt(tab);
+  const a=document.querySelector('.tabs [aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;editId=null;pend=null;fT='';render();window.scrollTo(0,0);return}
+  const a=b.dataset.act;
+  if(a==='edit'){editId=b.dataset.id;pend=null;render();window.scrollTo(0,0)}
+  else if(a==='cancel'){editId=null;render()}
+  else if(a==='del'){const key=b.dataset.k+b.dataset.id;
+    if(pend===key){S[b.dataset.k]=S[b.dataset.k].filter(x=>x.id!==b.dataset.id);pend=null;save();render()}else{pend=key;render()}}
+  else if(a==='export'){try{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='backup-sitio-vai-e-volta-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(x){toast('Não foi possível exportar neste navegador.')}}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='ft'){fT=e.target.value;render()}
+  if(e.target.id==='imp'&&e.target.files[0]){const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result),n={};
+    for(const k of Object.keys(S)){if(!Array.isArray(d[k]))throw 0;n[k]=d[k].filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}
+    S=n;save();render();toast('Backup importado.')}catch(x){toast('Arquivo de backup inválido.')}};rd.readAsText(e.target.files[0])}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,k=f.dataset.k;if(!k)return;
+  const fd=new FormData(f),r={};
+  ENT[k].fields.forEach(([n,,t])=>{const v=fd.get(n);r[n]=t==='num'&&v!==''&&v!==null?+v:(v===null?'':v)});
+  if(editId)S[k]=S[k].map(x=>x.id===editId?Object.assign({},x,r):x);else S[k].push(Object.assign({id:uid()},r));
+  editId=null;save();render();toast('Salvo.');
+});
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
